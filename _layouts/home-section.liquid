@@ -1,0 +1,27 @@
+---
+---
+{% capture destination %}{{ site.baseurl }}/#{{ page.home_section }}{% endcapture %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ site.first_name }}
+      {{ site.last_name }}
+      |
+      {{ page.title | default: page.home_section | capitalize | escape }}
+    </title>
+    <link rel="canonical" href="{{ site.url }}{{ destination }}">
+    <meta http-equiv="refresh" content="{{ page.delay | default: 0 }}; url={{ destination }}">
+  </head>
+  <body>
+    {% if page.home_section == 'top' %}
+      <p>Page not found.</p>
+    {% endif %}
+    <a href="{{ destination }}"
+      >Return to {{ site.first_name }}
+      {{ site.last_name }}’s homepage</a
+    >
+  </body>
+</html>

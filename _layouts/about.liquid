@@ -38,12 +38,10 @@
         </nav>
       </header>
       <section id="news">
-        <h2>
-          <a href="news/"><span aria-hidden="true">🔥</span> News</a>
-        </h2>
+        <h2><span aria-hidden="true">🔥</span> News</h2>
         <ul>
           {% assign updates = site.news | reverse %}
-          {% for item in updates limit: page.announcements.limit %}
+          {% for item in updates %}
             <li>
               <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%Y.%m' }}</time>
               {{ item.content | remove: '<p>' | remove: '</p>' }}
@@ -52,9 +50,7 @@
         </ul>
       </section>
       <section id="publications">
-        <h2>
-          <a href="publications/"><span aria-hidden="true">📖</span> Publications</a>
-        </h2>
+        <h2><span aria-hidden="true">📖</span> Publications</h2>
         <p class="note">* Equal contribution</p>
         {% bibliography --template home-paper --group_by none --query @*[selected=true]* %}
       </section>
