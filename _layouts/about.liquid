@@ -15,7 +15,7 @@
     >
     <link rel="canonical" href="{{ site.url }}/">
     <link rel="icon" href="assets/img/school.png">
-    <link rel="stylesheet" href="assets/home/home.css?v=5">
+    <link rel="stylesheet" href="assets/home/home.css?v=6">
   </head>
   <body>
     <main id="top">
@@ -102,6 +102,14 @@
           <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.</span
         >
       </footer>
+      {% if page.visitor_map_key %}
+        <div class="visitor-map" role="group" aria-label="Visitor map">
+          <script
+            id="mapmyvisitors"
+            src="https://mapmyvisitors.com/map.js?d={{ page.visitor_map_key | uri_escape }}&amp;cl=ffffff&amp;w=a"
+          ></script>
+        </div>
+      {% endif %}
     </main>
   </body>
 </html>
