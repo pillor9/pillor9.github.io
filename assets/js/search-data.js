@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "Education, experience, skills, and projects.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
@@ -31,6 +31,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-our-paper-lvomnibench-pioneering-long-audio-video-understanding-evaluation-for-omnimodal-llms-is-now-available-on-arxiv",
           title: 'Our paper, LVOmniBench: Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs, is now...',
+          description: "",
+          section: "News",},{id: "news-edgekernelbench-and-lvomnibench-have-been-accepted-at-iclr-2027",
+          title: '🎉 EdgeKernelBench and LVOmniBench have been accepted at ICLR 2027!',
           description: "",
           section: "News",},{
         id: 'social-email',
