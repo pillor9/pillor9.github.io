@@ -1,13 +1,13 @@
 ---
 ---
 {% assign venue = entry.abbr | default: 'arXiv' %}
+{% unless venue contains entry.year %}
+  {% assign venue = venue | append: ' ' | append: entry.year %}
+{% endunless %}
 {% assign figure = entry.preview | prepend: 'assets/img/publication_preview/' %}
 <article id="{{ entry.key }}">
   <a class="figure" href="{{ figure }}" target="_blank" rel="noopener" aria-label="Enlarge Figure 1 from {{ entry.title | escape }}">
-    <span>
-      {{- venue }}
-      {{ entry.year -}}
-    </span>
+    <span>{{ venue }}</span>
     <img src="{{ figure }}" alt="{{ entry.title | escape }}, Figure 1">
   </a>
   <div>
@@ -30,9 +30,10 @@
       {%- endfor -%}
     </p>
     <p class="venue">
-      {% if entry.abbr -%}
-        {{- venue }}
-        {{ entry.year }} (Accepted)
+      {% if entry.workshop -%}
+        {{ venue }} · {{ entry.workshop }} (Accepted)
+      {%- elsif entry.abbr -%}
+        {{ venue }} (Accepted)
       {%- else -%}
         arXiv preprint, {{ entry.year -}}
       {%- endif %}
