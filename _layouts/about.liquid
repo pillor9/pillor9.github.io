@@ -15,7 +15,7 @@
     >
     <link rel="canonical" href="{{ site.url }}/">
     <link rel="icon" href="assets/img/school.png">
-    <link rel="stylesheet" href="assets/home/home.css">
+    <link rel="stylesheet" href="assets/home/home.css?v=2">
   </head>
   <body>
     <main id="top">
@@ -59,6 +59,14 @@
       </section>
       <section id="education">
         <h2><span aria-hidden="true">🎓</span> Education</h2>
+        <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+          <defs>
+            <filter id="seal-ink" color-interpolation-filters="sRGB">
+              <!-- Convert the pale background to transparency while preserving the seal's blue ink. -->
+              <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0.30  0 0 0 0 0.66  -1.05 0 0 1 0"/>
+            </filter>
+          </defs>
+        </svg>
         {% for edu in page.education %}
           <div class="degree">
             <img src="assets/img/{{ edu.logo }}" width="78" height="78" alt="">

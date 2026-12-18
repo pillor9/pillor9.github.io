@@ -48,6 +48,4 @@ I am an undergraduate student majoring in **Information Engineering** at the Col
 
 My research interests lie in **Efficient AI** and **AI infrastructure**. I am currently working on the optimization and deployment of edge models, as well as machine learning compilers. More broadly, I am interested in the co-design of algorithms, compiler and runtime systems, and hardware for efficient AI computing.
 
-I have a cross-disciplinary background in computer science and electrical engineering, with experience in software development, embedded systems, and hardware-aware optimization. This background helps me approach AI systems from both algorithmic and system-level perspectives.
-
 Outside research, I enjoy playing table tennis and value the focus, persistence, and teamwork that the sport brings.
