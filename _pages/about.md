@@ -7,7 +7,7 @@ subtitle: Efficient AI | AI Infrastructure | ML Systems
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
+  image_circular: true # crops the image to make it circular
   more_info: >
     <p>Zhejiang University, EE</p>
 
@@ -26,8 +26,8 @@ education:
     department: College of Information Science and Electronic Engineering
     group: 2024 Cohort, Shannon Excellence Program
     year: 2024 – 2028
-    gpa: "4.78 / 5.00"
-    ranking: Top 3 in major
+    gpa: "4.78/5.00"
+    ranking: 3/135
 
 awards:
   - title: National Scholarship
@@ -44,7 +44,7 @@ awards:
     year: 2024
 ---
 
-I am an undergraduate student majoring in **Information Engineering** at the College of Information Science and Electronic Engineering, **Zhejiang University**, and was selected for the **2024 cohort of the Shannon Excellence Program**. I maintain a GPA of **4.78/5.00**, ranking among the **top three** students in my major.
+I am an undergraduate student majoring in **Information Engineering** at the College of Information Science and Electronic Engineering, **Zhejiang University**, and was selected for the **2024 cohort of the Shannon Excellence Program**. I maintain a GPA of **4.78/5.00**, ranking **3/135** in my major.
 
 My research interests lie in **Efficient AI** and **AI infrastructure**. I am currently working on the optimization and deployment of edge models, as well as machine learning compilers. More broadly, I am interested in the co-design of algorithms, compiler and runtime systems, and hardware for efficient AI computing.
 

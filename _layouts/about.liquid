@@ -1,247 +1,98 @@
 ---
-layout: default
 ---
-<!-- Particle background -->
-<canvas id="particles-canvas"></canvas>
-
-<div class="post">
-  <header class="post-header fade-in-up">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc" id="typed-subtitle" data-text="{{ page.subtitle }}"></p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix fade-in-up">{{ content }}</div>
-
-    <!-- Education -->
-    {% if page.education %}
-      <div class="fade-in-up">
-        <h2><i class="fa-solid fa-graduation-cap" style="margin-right: 0.3rem;"></i>education</h2>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ site.first_name }}
+      {{ site.last_name }}
+    </title>
+    <meta
+      name="description"
+      content="Yuhua Zheng, Information Engineering at Zhejiang University. Research on efficient AI, edge computing and machine learning compilers."
+    >
+    <link rel="canonical" href="{{ site.url }}/">
+    <link rel="icon" href="assets/img/school.png">
+    <link rel="stylesheet" href="assets/home/home.css">
+  </head>
+  <body>
+    <main id="top">
+      <header>
+        <h1>
+          {{ site.first_name }}
+          {{ site.last_name }}
+        </h1>
+        <a class="portrait" href="assets/img/{{ page.profile.image }}" aria-label="View full portrait">
+          <img src="assets/img/{{ page.profile.image }}" alt="Yuhua Zheng" width="600" height="840">
+        </a>
+        <div class="bio">{{ content }}</div>
+        {% assign cv = site.pages | where: 'permalink', '/cv/' | first %}
+        <nav aria-label="Contact and profile">
+          <a href="mailto:{{ site.data.socials.email }}">Email</a>
+          <a href="{{ cv.cv_pdf }}" target="_blank" rel="noopener">CV</a>
+          <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a>
+          <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+        </nav>
+      </header>
+      <section id="news">
+        <h2>
+          <a href="news/"><span aria-hidden="true">🔥</span> News</a>
+        </h2>
+        <ul>
+          {% assign updates = site.news | reverse %}
+          {% for item in updates limit: page.announcements.limit %}
+            <li>
+              <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%Y.%m' }}</time>
+              {{ item.content | remove: '<p>' | remove: '</p>' }}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section id="publications">
+        <h2>
+          <a href="publications/"><span aria-hidden="true">📖</span> Publications</a>
+        </h2>
+        <p class="note">* Equal contribution</p>
+        {% bibliography --template home-paper --group_by none --query @*[selected=true]* %}
+      </section>
+      <section id="education">
+        <h2><span aria-hidden="true">🎓</span> Education</h2>
         {% for edu in page.education %}
-          <div class="edu-card">
-            {% if edu.logo %}
-              <div class="edu-logo">
-                <img
-                  src="{{ edu.logo | prepend: 'assets/img/' | relative_url }}"
-                  alt="{{ edu.institution }}"
-                >
-              </div>
-            {% endif %}
-            <div class="edu-info">
-              <h3>{{ edu.institution }}</h3>
-              <p class="edu-degree">{{ edu.degree }}</p>
-              <p class="edu-detail">{{ edu.department }}</p>
-              <p class="edu-detail">{{ edu.group }} &middot; {{ edu.year }}</p>
-              <div class="edu-stats">
-                <span class="edu-badge gpa"><i class="fa-solid fa-chart-line"></i> GPA: {{ edu.gpa }}</span>
-                <span class="edu-badge rank"><i class="fa-solid fa-ranking-star"></i> {{ edu.ranking }}</span>
-              </div>
+          <div class="degree">
+            <img src="assets/img/{{ edu.logo }}" width="78" height="78" alt="">
+            <div>
+              <h3>
+                {{ edu.institution }}
+                <span>{{ edu.year }}</span>
+              </h3>
+              <p>{{ edu.degree }} · {{ edu.group }}</p>
+              <p>{{ edu.department }}</p>
+              <p>
+                <b>GPA {{ edu.gpa }}</b> &nbsp; · &nbsp; <b>Rank {{ edu.ranking }}</b>
+              </p>
             </div>
           </div>
         {% endfor %}
-      </div>
-    {% endif %}
-
-    <!-- Awards -->
-    {% if page.awards %}
-      <div class="fade-in-up">
-        <h2><i class="fa-solid fa-trophy" style="margin-right: 0.3rem;"></i>awards</h2>
-        <div class="awards-list">
+      </section>
+      <section id="awards">
+        <h2><span aria-hidden="true">🏆</span> Awards</h2>
+        <ul>
           {% for award in page.awards %}
-            <div class="award-item">
-              <div class="award-icon">
-                <i class="fa-solid fa-award"></i>
-              </div>
-              <div class="award-content">
-                <span class="award-title">{{ award.title }}</span>
-                <span class="award-year">{{ award.year }}</span>
-              </div>
-            </div>
+            <li>
+              <span>{{ award.title }}</span> <b>{{ award.year }}</b>
+            </li>
           {% endfor %}
-        </div>
-      </div>
-    {% endif %}
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <div class="fade-in-up">
-        <h2>
-          <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-        </h2>
-        {% include news.liquid limit=true %}
-      </div>
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <div class="fade-in-up">
-        <h2>
-          <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-        </h2>
-        {% include latest_posts.liquid %}
-      </div>
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <div class="fade-in-up">
-        <h2>
-          <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-        </h2>
-        {% include selected_papers.liquid %}
-      </div>
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social fade-in-up">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
-
-<!-- Typing effect + fade-in + particles -->
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    // Typing effect for subtitle
-    var el = document.getElementById('typed-subtitle');
-    if (el) {
-      var text = el.getAttribute('data-text') || '';
-      el.textContent = '';
-      var cursor = document.createElement('span');
-      cursor.className = 'typing-cursor';
-      el.appendChild(cursor);
-      var i = 0;
-      function typeChar() {
-        if (i < text.length) {
-          el.insertBefore(document.createTextNode(text.charAt(i)), cursor);
-          i++;
-          setTimeout(typeChar, 60);
-        } else {
-          setTimeout(function () {
-            cursor.style.display = 'none';
-          }, 2000);
-        }
-      }
-      setTimeout(typeChar, 500);
-    }
-
-    // Fade-in-up on scroll (IntersectionObserver)
-    var faders = document.querySelectorAll('.fade-in-up');
-    if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-      faders.forEach(function (el) {
-        obs.observe(el);
-      });
-    } else {
-      faders.forEach(function (el) {
-        el.classList.add('visible');
-      });
-    }
-
-    // Particles
-    var canvas = document.getElementById('particles-canvas');
-    if (canvas) {
-      var ctx = canvas.getContext('2d');
-      var particles = [];
-      var count = 50;
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      for (var p = 0; p < count; p++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 2 + 0.5,
-          dx: (Math.random() - 0.5) * 0.4,
-          dy: (Math.random() - 0.5) * 0.4,
-        });
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        var color = isDark ? 'rgba(119,141,169,' : 'rgba(27,38,59,';
-
-        for (var i = 0; i < particles.length; i++) {
-          var a = particles[i];
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-          ctx.fillStyle = color + '0.5)';
-          ctx.fill();
-          a.x += a.dx;
-          a.y += a.dy;
-          if (a.x < 0 || a.x > canvas.width) a.dx *= -1;
-          if (a.y < 0 || a.y > canvas.height) a.dy *= -1;
-
-          for (var j = i + 1; j < particles.length; j++) {
-            var b = particles[j];
-            var dist = Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
-            if (dist < 120) {
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = color + 0.15 * (1 - dist / 120) + ')';
-              ctx.lineWidth = 0.5;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    }
-  });
-</script>
+        </ul>
+      </section>
+      <footer>
+        <a href="#top">Back to top ↑</a>
+        <span
+          >Design inspired by <a href="https://kd-tao.github.io/">Keda Tao</a> and
+          <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,12 +1,8 @@
 ---
-layout: cv
+layout: cv-download
 permalink: /cv/
 title: CV
 nav: true
 nav_order: 3
-cv_pdf: /assets/pdf/example_pdf.pdf # you can also use external links here
-cv_format: rendercv # options: rendercv, jsonresume
-description: Education, experience, skills, and projects.
-toc:
-  sidebar: left
+cv_pdf: assets/pdf/Yuhua_Zheng_CV_Coursework_ICLR2027.pdf
 ---

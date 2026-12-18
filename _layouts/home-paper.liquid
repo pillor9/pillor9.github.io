@@ -1,0 +1,54 @@
+---
+---
+{% assign venue = entry.abbr | default: 'arXiv' %}
+{% assign figure = entry.preview | prepend: 'assets/img/publication_preview/' %}
+<article id="{{ entry.key }}">
+  <a class="figure" href="{{ figure }}" target="_blank" rel="noopener" aria-label="Enlarge Figure 1 from {{ entry.title | escape }}">
+    <span>
+      {{- venue }}
+      {{ entry.year -}}
+    </span>
+    <img src="{{ figure }}" alt="{{ entry.title | escape }}, Figure 1">
+  </a>
+  <div>
+    <h3>
+      <a href="{{ entry.html }}">{{ entry.title }}</a>
+    </h3>
+    <p class="authors">
+      {%- for author in entry.author_array -%}
+        {%- assign surname = author.last | remove: '*' -%}
+        {%- if author.first == 'Yuhua' and surname == 'Zheng' -%}
+          <strong>
+            {{- author.first }}
+            {{ author.last -}}
+          </strong>
+        {%- else -%}
+          {{ author.first }}
+          {{ author.last }}
+        {%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+    <p class="venue">
+      {% if entry.abbr -%}
+        {{- venue }}
+        {{ entry.year }} (Accepted)
+      {%- else -%}
+        arXiv preprint, {{ entry.year -}}
+      {%- endif %}
+    </p>
+    <div class="links">
+      {% if entry.website -%}
+        <a href="{{ entry.website }}">Project</a>
+      {%- endif %}
+      <a href="{{ entry.html }}">arXiv</a>
+      <a href="{{ entry.pdf }}">PDF</a>
+      {% if entry.code -%}
+        <a href="{{ entry.code }}">GitHub</a>
+      {%- endif %}
+      {% if entry.arxiv == '2603.19217' -%}
+        <a href="https://huggingface.co/datasets/KD-TAO/LVOmniBench">Dataset</a>
+      {%- endif %}
+    </div>
+  </div>
+</article>
