@@ -23,10 +23,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "news-personal-website-launched-built-with-al-folio-template-on-jekyll",
-          title: 'Personal website launched! Built with al-folio template on Jekyll.',
-          description: "",
-          section: "News",},{id: "news-our-paper-mobilekernelbench-can-llms-write-efficient-kernels-for-mobile-devices-is-now-available-on-arxiv",
+        },{id: "news-our-paper-mobilekernelbench-can-llms-write-efficient-kernels-for-mobile-devices-is-now-available-on-arxiv",
           title: 'Our paper, MobileKernelBench: Can LLMs Write Efficient Kernels for Mobile Devices?, is now...',
           description: "",
           section: "News",},{id: "news-our-paper-lvomnibench-pioneering-long-audio-video-understanding-evaluation-for-omnimodal-llms-is-now-available-on-arxiv",
