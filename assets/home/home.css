@@ -121,8 +121,7 @@ nav a + a::before {
 }
 .research-notice a {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 .research-notice a:hover,
 .research-notice a:focus-visible {
