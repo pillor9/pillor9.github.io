@@ -107,6 +107,27 @@ nav a + a::before {
   margin: 0 13px 0 9px;
   font-weight: 400;
 }
+.research-notice {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-left: 3px solid #b33729;
+  border-radius: 0 8px 8px 0;
+  background: #fbf4f3;
+  color: #a32d21;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.research-notice a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.research-notice a:hover,
+.research-notice a:focus-visible {
+  color: #77150c;
+}
 section {
   margin-top: 31px;
 }
@@ -268,6 +289,11 @@ footer {
   height: auto;
 }
 @media (max-width: 700px) {
+  .research-notice {
+    margin-top: 18px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
   main {
     padding: 24px 18px;
   }
