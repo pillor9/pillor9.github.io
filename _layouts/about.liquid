@@ -15,7 +15,7 @@
     >
     <link rel="canonical" href="{{ site.url }}/">
     <link rel="icon" href="assets/img/school.png">
-    <link rel="stylesheet" href="assets/home/home.css?v=8">
+    <link rel="stylesheet" href="assets/home/home.css?v=9">
   </head>
   <body>
     <main id="top">
@@ -69,18 +69,41 @@
           </defs>
         </svg>
         {% for edu in page.education %}
-          <div class="degree">
+          <div class="affiliation degree">
             <img src="assets/img/{{ edu.logo }}" width="78" height="78" alt="">
             <div>
               <h3>
                 {{ edu.institution }}
-                <span>{{ edu.year }}</span>
+                <span class="dates">{{ edu.year }}</span>
               </h3>
               <p>{{ edu.degree }} · {{ edu.group }}</p>
               <p>{{ edu.department }}</p>
               <p>
                 <b>GPA {{ edu.gpa }}</b> &nbsp; · &nbsp; <b>Rank {{ edu.ranking }}</b>
               </p>
+            </div>
+          </div>
+        {% endfor %}
+      </section>
+      <section id="research-experience">
+        <h2><span aria-hidden="true">🔬</span> Research Experience</h2>
+        {% for position in page.research_experience %}
+          <div class="affiliation">
+            <img src="assets/img/{{ position.logo }}" width="78" height="78" alt="">
+            <div>
+              <h3>
+                <span
+                  ><a href="{{ position.lab_url }}">{{ position.lab }}</a>, {{ position.institution -}}
+                </span>
+                <span class="dates">{{ position.dates }}</span>
+              </h3>
+              <p>
+                {{ position.role }}
+                <span class="advisor"
+                  >Advised by <a href="{{ position.advisor_url }}">{{ position.advisor }}</a></span
+                >
+              </p>
+              <p>{{ position.description }}</p>
             </div>
           </div>
         {% endfor %}

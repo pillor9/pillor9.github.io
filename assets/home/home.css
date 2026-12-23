@@ -237,35 +237,43 @@ h3 a {
   content: "]";
   color: #4a403b;
 }
-.degree {
+.affiliation {
   display: flex;
   align-items: center;
   gap: 20px;
   padding: 4px 8px;
 }
-.degree div {
+.affiliation div {
   flex: 1;
 }
-.degree img {
+.affiliation img {
   object-fit: contain;
+}
+.degree img {
   filter: url("#seal-ink");
   transform: translateX(-2.5%);
 }
-.degree h3,
+.affiliation h3,
 #awards li,
 footer {
   display: flex;
   justify-content: space-between;
   gap: 12px;
 }
-.degree h3 {
+.affiliation h3 {
   margin-bottom: 5px;
   flex-wrap: wrap;
 }
-.degree h3 span,
+.affiliation .dates,
 #awards b {
   color: #785d4c;
   font-size: 16px;
+}
+.advisor {
+  display: inline-block;
+}
+.advisor::before {
+  content: "· ";
 }
 #awards ul {
   padding: 0 8px;
@@ -345,20 +353,28 @@ footer {
   .note {
     margin-left: 4px;
   }
-  .degree {
+  .affiliation {
     padding: 0;
     gap: 11px;
     align-items: start;
   }
-  .degree img {
+  .affiliation img {
     width: 52px;
     height: 52px;
   }
-  .degree h3 {
+  .affiliation h3 {
     gap: 4px 12px;
   }
   #awards ul {
     padding: 0;
+  }
+}
+@media (max-width: 450px) {
+  .advisor {
+    display: block;
+  }
+  .advisor::before {
+    content: none;
   }
 }
 @media (max-width: 375px) {

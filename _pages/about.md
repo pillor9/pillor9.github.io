@@ -25,6 +25,17 @@ education:
     gpa: "4.78/5.00"
     ranking: 3/135
 
+research_experience:
+  - institution: Westlake University
+    logo: westlake.png
+    lab: ENCODE Lab
+    lab_url: https://westlake-encode-lab.github.io/
+    role: Research Intern
+    advisor: Prof. Huan Wang
+    advisor_url: https://huanwang.tech/
+    dates: Mar. 2025 – Dec. 2025
+    description: I studied how coding agents can generate and optimize kernels for edge devices.
+
 awards:
   - title: National Scholarship
     year: 2026
