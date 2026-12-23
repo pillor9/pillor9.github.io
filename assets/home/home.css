@@ -90,6 +90,9 @@ h1 {
 .bio p + p {
   margin-top: 8px;
 }
+.bio a {
+  white-space: nowrap;
+}
 .bio strong,
 .authors strong,
 .degree b {
@@ -249,7 +252,10 @@ h3 a {
 .affiliation img {
   object-fit: contain;
 }
-.degree img {
+.affiliation + .affiliation {
+  margin-top: 12px;
+}
+.affiliation img[src$="/school.png"] {
   filter: url("#seal-ink");
   transform: translateX(-2.5%);
 }

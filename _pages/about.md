@@ -26,6 +26,14 @@ education:
     ranking: 3/135
 
 research_experience:
+  - institution: Zhejiang University
+    logo: school.png
+    lab: State Key Laboratory of CAD&CG
+    lab_url: http://www.cad.zju.edu.cn/
+    role: Undergraduate Researcher
+    advisor: Prof. Xuan Shen
+    advisor_url: https://shawnricecake.github.io/
+    dates: Present
   - institution: Westlake University
     logo: westlake.png
     lab: ENCODE Lab
@@ -51,8 +59,10 @@ awards:
     year: 2024
 ---
 
-I am an undergraduate student majoring in **Information Engineering** at the College of Information Science and Electronic Engineering, **Zhejiang University**, and was selected for the **2024 cohort of the Shannon Excellence Program**. I maintain a GPA of **4.78/5.00**, ranking **3/135** in my major.
+Hi! I'm Yuhua Zheng, an **Information Engineering** undergraduate at **Zhejiang University** in the **Shannon Excellence Program** (2024 cohort).
 
-My research interests lie in **Efficient AI** and **AI infrastructure**. I am currently working on the optimization and deployment of edge models, as well as machine learning compilers. More broadly, I am interested in the co-design of algorithms, compiler and runtime systems, and hardware for efficient AI computing.
+I previously worked with [Prof. Huan Wang](https://huanwang.tech/) at Westlake University's ENCODE Lab. I now work with [Prof. Xuan Shen](https://shawnricecake.github.io/) at Zhejiang University's State Key Laboratory of CAD&CG.
+
+My research focuses on **Efficient AI** and **AI infrastructure**. I work on machine learning compilers and on optimizing and deploying models on edge devices. I'm particularly interested in designing algorithms, compilers, runtime systems, and hardware together to make AI more efficient.
 
 Outside research, I enjoy playing table tennis and value the focus, persistence, and teamwork that the sport brings.

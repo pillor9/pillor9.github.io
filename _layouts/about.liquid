@@ -15,7 +15,7 @@
     >
     <link rel="canonical" href="{{ site.url }}/">
     <link rel="icon" href="assets/img/school.png">
-    <link rel="stylesheet" href="assets/home/home.css?v=9">
+    <link rel="stylesheet" href="assets/home/home.css?v=10">
   </head>
   <body>
     <main id="top">
@@ -93,7 +93,7 @@
             <div>
               <h3>
                 <span
-                  ><a href="{{ position.lab_url }}">{{ position.lab }}</a>, {{ position.institution -}}
+                  ><a href="{{ position.lab_url }}">{{ position.lab | escape }}</a>, {{ position.institution -}}
                 </span>
                 <span class="dates">{{ position.dates }}</span>
               </h3>
@@ -103,7 +103,9 @@
                   >Advised by <a href="{{ position.advisor_url }}">{{ position.advisor }}</a></span
                 >
               </p>
-              <p>{{ position.description }}</p>
+              {% if position.description %}
+                <p>{{ position.description }}</p>
+              {% endif %}
             </div>
           </div>
         {% endfor %}
