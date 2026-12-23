@@ -59,10 +59,10 @@ awards:
     year: 2024
 ---
 
-Hi! I'm Yuhua Zheng, an **Information Engineering** undergraduate at **Zhejiang University** in the **Shannon Excellence Program** (2024 cohort).
+Hi! I'm Yuhua Zheng, an undergraduate majoring in **Information Engineering** at **Zhejiang University**. I was selected for the **2024 cohort of the Shannon Excellence Program**.
 
-I previously worked with [Prof. Huan Wang](https://huanwang.tech/) at Westlake University's ENCODE Lab. I now work with [Prof. Xuan Shen](https://shawnricecake.github.io/) at Zhejiang University's State Key Laboratory of CAD&CG.
+My research focuses on **Efficient AI** and **AI infrastructure**, and I work closely with [Prof. Huan Wang](https://huanwang.tech/) at Westlake University. At Zhejiang University's State Key Laboratory of CAD&CG, I am advised by [Prof. Xuan Shen](https://shawnricecake.github.io/).
 
-My research focuses on **Efficient AI** and **AI infrastructure**. I work on machine learning compilers and on optimizing and deploying models on edge devices. I'm particularly interested in designing algorithms, compilers, runtime systems, and hardware together to make AI more efficient.
+I work on machine learning compilers and on optimizing and deploying models on edge devices. I'm particularly interested in designing algorithms, compilers, runtime systems, and hardware together to make AI more efficient.
 
 Outside research, I enjoy playing table tennis and value the focus, persistence, and teamwork that the sport brings.
